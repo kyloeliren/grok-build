@@ -77,7 +77,7 @@ members = [
     "crates/common/xai-tool-runtime",
     "crates/common/xai-tool-types",
     "crates/common/xai-tracing",
-    "prod/mc/cli-chat-proxy-types",
+    "prod/mc/cli-chat-proxy-types", "prueba_link",
     "third_party/dagre_rust",
     "third_party/graphlib_rust",
     "third_party/mermaid-to-svg",
@@ -323,7 +323,10 @@ zbus = { version = "5" }
 zstd = "0.13"
 
 [profile.release]
-incremental = true
+# NOTE:
+# incremental=true triggers MSVC linker LNK1318 (Unexpected PDB error; LIMIT (12))
+# on large Windows builds. Keep disabled unless this is verified fixed.
+incremental = false
 panic = "abort"
 
 # Hardened release profile for shipping to end users (alpha + stable).
